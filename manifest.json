@@ -1,0 +1,18 @@
+{
+  "name": "NanoAnime Studio",
+  "short_name": "NanoAnime",
+  "description": "Explore anime art styles and create with Gemini prompts, online or offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101018",
+  "theme_color": "#101018",
+  "icons": [
+    {
+      "src": "images/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
