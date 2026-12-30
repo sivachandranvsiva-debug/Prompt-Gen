@@ -61,13 +61,11 @@ const styles = [
   ["Championship Fencing Duel","Sports & Pop Culture",["fencing","duel","sport","dramatic"],"dramatic anime fencing match portrait, precise athletic stance, elegant foil movement and crisp championship-arena lighting"]
 ];
 
-const dualMode = "If no photo is uploaded, create an original anime character from scratch using the style below. If a photo is uploaded, transform the person in that photo into this exact anime art style while preserving their recognizable facial features, identity, expression, hairstyle, skin tone, clothing cues, and pose; do not replace them with a different person. ";
-
 export const ANIME_PROMPTS = styles.map(([title, category, tags, direction], index) => ({
   id: index + 1,
   title,
   category,
   image: `images/style_${String(index + 1).padStart(2, "0")}.webp`,
   tags,
-  prompt: `${dualMode}Style direction: ${direction}. Create a polished, beautifully composed anime image with coherent anatomy, intentional detail, and a finished professional illustration.`
+  prompt: `Style direction: ${direction}. Create a polished, beautifully composed anime image with coherent anatomy, intentional detail, and a finished professional illustration.`
 }));

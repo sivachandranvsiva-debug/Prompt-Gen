@@ -63,7 +63,7 @@
     <section class="how-section" id="about">
       <div class="how-icon" aria-hidden="true">✦</div>
       <div><p class="eyebrow">SIMPLE BY DESIGN</p><h2>From inspiration to image in seconds.</h2><p>Copy a style prompt and paste it into Gemini. Start from scratch, or attach a photo to reimagine yourself in a new anime universe.</p></div>
-      <div class="how-steps"><span><b>01</b> Pick a style</span><span><b>02</b> Copy the prompt</span><span><b>03</b> Create in Gemini</span></div>
+      <div class="how-steps"><span><b>01</b> Pick a style</span><span><b>02</b> Copy the prompt</span><span><b>03</b> Create in where you want</span></div>
     </section>
   </main>
   <footer class="site-footer"><a class="brand footer-brand" href="#"><span class="brand-mark">N<span>✦</span></span><span class="brand-copy"><strong>NanoAnime</strong><small>STUDIO</small></span></a><p>A little more imagination, wherever you are.</p><span>Works offline after your first visit <span class="footer-star">✦</span></span></footer>
@@ -79,7 +79,21 @@
       <div class="tag-list" id="modal-tags"></div>
       <p class="prompt-label">YOUR GEMINI PROMPT</p>
       <div class="modal-prompt" id="modal-prompt"></div>
-      <a class="primary-button modal-copy" id="modal-copy" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer"><span>Copy Prompt &amp; Open Gemini</span><span aria-hidden="true">↗</span></a>
+      <button class="primary-button modal-copy" id="modal-copy" type="button" data-default-label="Copy Prompt &amp; Open Gemini"><span class="button-label">Copy Prompt &amp; Open Gemini</span><span aria-hidden="true">↗</span></button>
+      <button class="secondary-button modal-api-toggle" id="modal-api-toggle" type="button" aria-expanded="false" aria-controls="api-generation-panel">Generate in App (API)</button>
+      <section class="api-panel" id="api-generation-panel" aria-labelledby="api-panel-title" hidden>
+        <h3 id="api-panel-title">Generate this style in NanoAnime Studio</h3>
+        <p class="api-security-note"><strong>Browser key:</strong> Your Gemini API key is sent directly to Google and is visible in browser developer tools. It stays in this page's memory only and is never saved.</p>
+        <p class="api-proxy-note">For shared or production deployments, use a backend proxy with server-side key storage, authentication, and rate limits. Direct browser requests may also be blocked by API-key restrictions or CORS.</p>
+        <label for="gemini-api-key">Gemini API key <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Get a key</a></label>
+        <input id="gemini-api-key" type="password" autocomplete="new-password" spellcheck="false">
+        <button class="primary-button api-generate" id="api-generate" type="button">Generate image</button>
+        <p class="api-status" id="api-status" role="status" aria-live="polite"></p>
+        <div class="api-result" id="api-result" hidden>
+          <img id="generated-image" alt="">
+          <a id="download-generated-image" download>Download generated image</a>
+        </div>
+      </section>
     </div>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite">

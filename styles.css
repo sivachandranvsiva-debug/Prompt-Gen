@@ -90,13 +90,15 @@ kbd { padding: 2px 6px; border: 1px solid #3c3946; border-radius: 4px; color: #8
 .card-title { margin: 0 0 10px; overflow: hidden; color: #f1eef5; font-size: 14px; font-weight: 640; letter-spacing: -.2px; text-overflow: ellipsis; white-space: nowrap; }
 .tag-list { display: flex; flex-wrap: wrap; gap: 5px; }
 .tag { padding: 4px 7px; border: 1px solid #ffffff0d; border-radius: 4px; background: #ffffff06; color: #9795a2; font-size: 9px; }
-.card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 13px; padding-top: 10px; border-top: 1px solid #ffffff0b; }
+.card-bottom { display: flex; align-items: stretch; gap: 7px; margin-top: 13px; padding-top: 10px; border-top: 1px solid #ffffff0b; }
 .primary-button { display: inline-flex; justify-content: center; align-items: center; gap: 9px; min-height: 36px; border: 1px solid #d87ebc80; border-radius: 7px; background: linear-gradient(110deg,#b65c9d,#855fd0); color: white; font-size: 10px; font-weight: 660; cursor: pointer; box-shadow: 0 4px 15px #ae60aa24; transition: filter .2s,transform .2s,box-shadow .2s; }
 .primary-button:hover { filter: brightness(1.13); transform: translateY(-1px); box-shadow: 0 6px 20px #ae60aa48; }
-.card-copy { flex: 1; padding: 0 8px; }
-.copy-only { flex: 0 0 34px; width: 34px; height: 34px; border: 1px solid #ffffff17; border-radius: 7px; background: transparent; color: #9996a3; cursor: pointer; }
-.copy-only:hover { border-color: #d686bf66; color: #ffc2e4; background: #db7fbd0d; }
-.copy-only svg { width: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
+.card-copy,.card-open { flex: 1 1 0; min-width: 0; min-height: 38px; padding: 0 5px; font-size: 9px; line-height: 1.25; }
+.secondary-button { display: inline-flex; justify-content: center; align-items: center; gap: 4px; min-height: 38px; border: 1px solid #ffffff20; border-radius: 7px; background: linear-gradient(145deg,#292433,#201e2b); color: #d8cce4; font-size: 9px; font-weight: 630; cursor: pointer; transition: border-color .2s,background .2s,color .2s,transform .2s; }
+.secondary-button:hover { transform: translateY(-1px); border-color: #a795ff80; background: #30283b; color: white; }
+.card-open span[aria-hidden="true"] { color: #e8a9da; }
+.primary-button.is-copied,.secondary-button.is-copied { border-color: #70d8a880; background: linear-gradient(110deg,#267452,#286773); color: #e0ffed; }
+.primary-button:disabled,.secondary-button:disabled { cursor: wait; }
 .empty-state { padding: 62px 20px; text-align: center; }
 .empty-icon { color: var(--pink); font-size: 36px; }
 .empty-state h3 { margin: 12px 0 6px; font-size: 18px; }
@@ -128,9 +130,26 @@ kbd { padding: 2px 6px; border: 1px solid #3c3946; border-radius: 4px; color: #8
 .prompt-label { margin: 0 0 8px; color: #aaa6b5; font-size: 9px; font-weight: 700; letter-spacing: 1.2px; }
 .modal-prompt { max-height: 155px; overflow: auto; padding: 13px; border: 1px solid #ffffff0d; border-radius: 8px; background: #111119; color: #d2ced8; font-size: 11px; line-height: 1.75; white-space: pre-wrap; }
 .modal-copy { width: 100%; min-height: 43px; margin-top: 15px; }
+.modal-api-toggle { width: 100%; min-height: 40px; margin-top: 9px; }
+.api-panel { margin-top: 12px; padding: 16px; border: 1px solid #ffffff14; border-radius: 9px; background: #12121a; }
+.api-panel[hidden],.api-result[hidden] { display: none; }
+.api-panel h3 { margin: 0 0 9px; font-size: 14px; }
+.api-panel p { margin: 0 0 10px; color: #aaa6b5; font-size: 10px; line-height: 1.6; }
+.api-panel .api-security-note { color: #f0c991; }
+.api-panel label { display: flex; justify-content: space-between; gap: 8px; margin: 14px 0 6px; color: #d8d2df; font-size: 10px; font-weight: 650; }
+.api-panel label a,.api-result a { color: #d99bd1; text-decoration: underline; text-underline-offset: 2px; }
+.api-panel input { width: 100%; min-height: 38px; padding: 8px 10px; border: 1px solid #ffffff20; border-radius: 6px; background: #0d0d14; color: var(--text); font-size: 12px; }
+.api-generate { width: 100%; min-height: 40px; margin-top: 10px; }
+.api-generate:disabled { opacity: .65; cursor: wait; }
+.api-panel .api-status { min-height: 0; margin: 10px 0 0; color: #b6e5c7; }
+.api-result { margin-top: 14px; }
+.api-result img { display: block; width: 100%; max-height: 420px; object-fit: contain; border: 1px solid #ffffff18; border-radius: 7px; background: #0c0c12; }
+.api-result a { display: inline-block; margin-top: 9px; font-size: 11px; }
 .toast { position: fixed; z-index: 15; right: 24px; bottom: 22px; display: flex; align-items: center; gap: 10px; max-width: min(440px,calc(100vw - 32px)); padding: 13px 16px; border: 1px solid #70d8a84a; border-radius: 10px; background: #1a2322ee; color: #d8f6e5; font-size: 11px; line-height: 1.5; box-shadow: 0 14px 40px #0008; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .25s,transform .25s; }
 .toast.is-visible { opacity: 1; transform: translateY(0); }
 .toast-check { flex: 0 0 21px; width: 21px; height: 21px; display: grid; place-items: center; border-radius: 50%; background: #4bc58925; color: #79e1aa; font-size: 12px; }
+.toast.is-error { border-color: #e783834a; background: #2b1c22ee; color: #ffdada; }
+.toast.is-error .toast-check { background: #e7838325; color: #ffaaaa; }
 button:focus-visible,a:focus-visible,input:focus-visible { outline: 2px solid #f29bd0; outline-offset: 3px; }
 @media (max-width: 980px) {
   .card-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
@@ -152,7 +171,7 @@ button:focus-visible,a:focus-visible,input:focus-visible { outline: 2px solid #f
   .card-body { padding: 11px 10px 10px; }
   .card-title { font-size: 12px; }
   .tag { padding: 3px 5px; font-size: 8px; }
-  .primary-button { font-size: 9px; }
+  .card-copy,.card-open { font-size: 8px; }
   .category-list { margin-right: -20px; }
   .how-section { margin: 0 20px 45px; padding: 22px; gap: 14px; }
   .site-footer { flex-wrap: wrap; gap: 8px; padding: 17px 20px; }
@@ -166,9 +185,8 @@ button:focus-visible,a:focus-visible,input:focus-visible { outline: 2px solid #f
   .result-count { font-size: 9px; }
   .card-grid { gap: 9px; }
   .card-art { aspect-ratio: 1.3/1; }
-  .card-bottom { gap: 5px; }
-  .card-copy { padding: 0 5px; }
-  .copy-only { flex-basis: 31px; width: 31px; height: 32px; }
+  .card-bottom { gap: 4px; }
+  .card-copy,.card-open { padding: 0 3px; font-size: 8px; }
   .how-section { grid-template-columns: 1fr; }
   .how-steps { grid-column: 1; display: grid; gap: 9px; }
 }

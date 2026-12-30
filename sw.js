@@ -1,4 +1,4 @@
-const CACHE_NAME = "nanoanime-studio-v1";
+const CACHE_NAME = "nanoanime-studio-v7";
 const APP_SHELL = [
   "./",
   "./index.html",
